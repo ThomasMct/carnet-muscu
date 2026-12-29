@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carnet Muscu</title>
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Muscu">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+
+<div id="timer" hidden>
+  <button data-act="rest" data-d="-15" aria-label="Retirer 15 secondes">−15</button>
+  <strong id="timer-val" role="timer">0:00</strong>
+  <button data-act="rest" data-d="15" aria-label="Ajouter 15 secondes">+15</button>
+  <button data-act="rest-stop">Passer</button>
+</div>
+<div id="toast" role="status"></div>
+
+<nav id="tabs">
+  <svg id="dock" aria-hidden="true"><path class="d-fill"/><path class="d-edge"/></svg>
+  <i id="pill" aria-hidden="true"></i>
+  <button data-act="tab" data-tab="seance">Séance</button>
+  <button data-act="tab" data-tab="histo">Historique</button>
+  <button data-act="tab" data-tab="records">Records</button>
+</nav>
+
+<dialog id="dlg"></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="icones.js"></script>
+<script src="notifs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
