@@ -728,7 +728,7 @@ const bub = { x: null, vx: 0, d: 1, vd: 0, a: 1, va: 0, raf: 0, last: 0 };
 function drawDock() {
   const nav = $('#tabs'), W = nav.clientWidth, H = nav.clientHeight, { x, d, a, vx } = bub, k = Math.max(0, a * d);
   const w = 50 + 6 * k, y = 37 * k, top = `M0 0H${(x - w).toFixed(1)}C${(x - 31).toFixed(1)} 0 ${(x - 37).toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}S${(x + 31).toFixed(1)} 0 ${(x + w).toFixed(1)} 0H${W}`;
-  $('.d-edge').setAttribute('d', top); $('.d-fill').setAttribute('d', `${top}V${H}H0Z`);
+  $('.d-edge').setAttribute('d', top); $('.d-fill').setAttribute('d', `${top}V${H + 200}H0Z`);
   const s = Math.max(0, a) * (.76 + .24 * d), pull = Math.min(.22, Math.abs(vx) / 4500);
   $('#pill').style.transform = `translate(${x.toFixed(1)}px,${(2 + (1 - d) * 27).toFixed(1)}px) scale(${(s * (1 + pull)).toFixed(3)},${(s * (1 - pull)).toFixed(3)})`;
 }
