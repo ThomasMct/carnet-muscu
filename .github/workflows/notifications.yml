@@ -1,0 +1,38 @@
+# Vérifie deux fois par heure s'il est temps d'envoyer un rappel. Chaque rappel part une seule fois par jour.
+name: Notifications
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch: # bouton « Run workflow » : envoie tout de suite, pour essayer
+permissions:
+  contents: read
+concurrency: notifications
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        rappel: [jour, creatine]
+    env:
+      NOTIFS: ${{ secrets.NOTIFS }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: quand
+        run: node .github/envoi-notifs.mjs quand ${{ matrix.rappel }}
+      - id: deja
+        if: github.event_name == 'schedule' && steps.quand.outputs.due == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .envoye
+          key: notif-${{ matrix.rappel }}-${{ steps.quand.outputs.date }}
+          lookup-only: true
+      - id: envoyer
+        if: (github.event_name == 'workflow_dispatch' && matrix.rappel == 'jour') || (github.event_name == 'schedule' && steps.quand.outputs.due == 'true' && steps.deja.outputs.cache-hit != 'true')
+        run: node .github/envoi-notifs.mjs envoyer && touch .envoye
+      - if: github.event_name == 'schedule' && steps.envoyer.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: .envoye
+          key: notif-${{ matrix.rappel }}-${{ steps.quand.outputs.date }}
