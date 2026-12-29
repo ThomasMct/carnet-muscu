@@ -872,7 +872,8 @@ const actions = {
     push.copied = notifCode(); localStorage.setItem(PUSH, JSON.stringify(push)); keepStrip(render); toast('Code copié');
   },
   async 'notif-test'() {
-    const list = [['jour', notifText(notifInfos())], ...(db.notif.creatine ? [['creatine', creatineText()]] : [])];
+    const n = Math.floor(Math.random() * 1000); // une phrase au hasard à chaque essai
+    const list = [['jour', notifText(notifInfos(), new Date(), n)], ...(db.notif.creatine ? [['creatine', creatineText(n)]] : [])];
     try { const reg = await navigator.serviceWorker.ready; for (const [tag, n] of list) await reg.showNotification(n.title, { body: n.body, icon: 'icon-192.png', tag, data: n.url }); } catch { toast('Essai impossible ici'); }
   },
   streak() { streakSheet(); },
@@ -1107,7 +1108,7 @@ async function restore(input) {
   try { d = JSON.parse(await file.text()); } catch { /* message ci-dessous */ }
   input.value = '';
   if (!check(d)) return toast("Ce fichier n'est pas une sauvegarde valide");
-  if (!confirm('Remplacer toutes les données de ce téléphone par cette sauvegarde ?')) return;
+  if (!confirm("Mettre cette sauvegarde dans Carnet Muscu ? Elle remplace les séances déjà notées dans l'appli. Le reste du téléphone n'est pas touché.")) return;
   db = upgrade(d); ui = { tab: ui.tab, date: today() }; save(); render(); toast('Sauvegarde restaurée');
 }
 
